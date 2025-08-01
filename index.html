@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Geolocalización</title>
+</head>
+<body>
+  <h1>Ubicación actual</h1>
+  <button onclick="getLocation()">Obtener ubicación</button>
+  <pre id="output">Esperando ubicación...</pre>
+
+  <script>
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            document.getElementById('output').textContent = JSON.stringify({
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude,
+              accuracy: position.coords.accuracy,
+            }, null, 2);
+          },
+          (error) => {
+            document.getElementById('output').textContent = 'Error: ' + error.message;
+          }
+        );
+      } else {
+        document.getElementById('output').textContent = "Geolocalización no soportada.";
+      }
+    }
+  </script>
+</body>
+</html>
